@@ -1,0 +1,11 @@
+.filter-row {
+  display: flex;
+  gap: 4px;
+  padding: 0 8px 8px;
+
+  .filter-item {
+    flex: 1;
+    --background: var(--ion-color-light);
+    border-radius: 8px;
+  }
+}

@@ -1,0 +1,69 @@
+// Mobile-first layout: filters on top, map fills the rest, details slides up from bottom
+
+// The .ion-page wrapper div gets Ionic's page flex layout from the global ion-page class
+// .field-map-content must fill remaining height after the header
+
+.field-map-content {
+  --padding-bottom: 0;
+  --padding-top: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+// Target the inner scroll element that ion-content creates in its shadow DOM
+.field-map-content::part(scroll) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.filters-container {
+  flex-shrink: 0;
+  background: var(--ion-background-color);
+  z-index: 10;
+  padding-top: 4px;
+}
+
+.map-wrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  min-height: 0; // critical — allows flex child to shrink below its content height
+}
+
+.overlay-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.6);
+
+  &.error-state {
+    color: var(--ion-color-danger);
+    font-weight: 500;
+  }
+
+  &.empty-state {
+    color: var(--ion-color-medium);
+  }
+}
+
+.details-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  animation: slideUp 0.25s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}

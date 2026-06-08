@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/FieldMapExplorer.Api/FieldMapExplorer.Api.csproj" />
+    <Project Path="backend/FieldMapExplorer.Tests/FieldMapExplorer.Tests.csproj" />
+  </Folder>
+</Solution>

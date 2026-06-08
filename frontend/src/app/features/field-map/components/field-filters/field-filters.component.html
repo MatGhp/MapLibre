@@ -1,0 +1,34 @@
+<ion-searchbar
+  [value]="search"
+  placeholder="Search fields..."
+  debounce="0"
+  (ionInput)="onSearchChange($any($event).detail.value ?? '')">
+</ion-searchbar>
+
+<div class="filter-row">
+  <ion-item lines="none" class="filter-item">
+    <ion-select
+      [value]="cropType"
+      placeholder="Crop type"
+      interface="action-sheet"
+      (ionChange)="onCropTypeChange($any($event).detail.value ?? '')">
+      <ion-select-option value="">All crops</ion-select-option>
+      @for (crop of cropTypes; track crop) {
+        <ion-select-option [value]="crop">{{ crop }}</ion-select-option>
+      }
+    </ion-select>
+  </ion-item>
+
+  <ion-item lines="none" class="filter-item">
+    <ion-select
+      [value]="status"
+      placeholder="Status"
+      interface="action-sheet"
+      (ionChange)="onStatusChange($any($event).detail.value ?? '')">
+      <ion-select-option value="">All statuses</ion-select-option>
+      @for (s of statuses; track s) {
+        <ion-select-option [value]="s">{{ s }}</ion-select-option>
+      }
+    </ion-select>
+  </ion-item>
+</div>

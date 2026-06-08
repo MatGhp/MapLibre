@@ -1,0 +1,24 @@
+// Ionic core CSS — required for Ionic components to render correctly
+@import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+
+// MapLibre GL CSS — required for map controls (zoom, attribution)
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+// Custom marker style for field pins
+.field-marker {
+  width: 28px;
+  height: 28px;
+  background: var(--ion-color-primary, #3880ff);
+  border: 3px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease;
+
+  &:hover {
+    transform: scale(1.25);
+  }
+}

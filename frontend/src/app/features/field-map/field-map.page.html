@@ -1,0 +1,58 @@
+<!-- ion-page class provides Ionic's page-level display:flex + flex-direction:column -->
+<div class="ion-page">
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>🌾 Field Map Explorer</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [scrollY]="false" class="field-map-content">
+  <!-- Filters sit above the map -->
+  <div class="filters-container">
+    <app-field-filters
+      [search]="search"
+      [cropType]="cropType"
+      [status]="status"
+      (searchChange)="onSearchChange($event)"
+      (cropTypeChange)="onCropTypeChange($event)"
+      (statusChange)="onStatusChange($event)">
+    </app-field-filters>
+  </div>
+
+  <!-- Map fills remaining vertical space -->
+  <div class="map-wrapper">
+    @if (state.loading$ | async) {
+      <div class="overlay-center">
+        <ion-spinner name="crescent" color="primary"></ion-spinner>
+      </div>
+    }
+
+    @if (state.error$ | async; as err) {
+      <div class="overlay-center error-state">
+        <span>⚠️ {{ err }}</span>
+      </div>
+    } @else {
+      @if ((state.fields$ | async)?.length === 0 && !(state.loading$ | async)) {
+        <div class="overlay-center empty-state">
+          <span>🌱 No fields match your filters.</span>
+        </div>
+      }
+    }
+
+    <app-map-view
+      [fields]="(state.fields$ | async) ?? []"
+      (fieldSelected)="onFieldSelected($event)">
+    </app-map-view>
+  </div>
+
+  <!-- Selected-field details slide up from the bottom -->
+  @if (selectedField) {
+    <div class="details-overlay">
+      <app-field-details-card
+        [field]="selectedField"
+        (closed)="onDetailsClosed()">
+      </app-field-details-card>
+    </div>
+  }
+</ion-content>
+</div>
