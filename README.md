@@ -2,7 +2,7 @@
 
 Mobile-first full-stack demo for exploring agricultural fields on an interactive map.
 
-This repository is designed as an interview-ready sample that demonstrates:
+A full-stack sample application that demonstrates:
 
 - Angular 22 + Ionic 8 (mobile UI)
 - RxJS-driven state and API flow
@@ -93,7 +93,7 @@ cd frontend
 npm test -- --watch=false
 ```
 
-## Architecture Notes (Interview Talking Points)
+## Architecture Notes
 
 - The frontend keeps API calls in a dedicated service, with view state handled in an RxJS state service.
 - The map lifecycle is isolated from page presentation logic.

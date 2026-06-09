@@ -115,7 +115,7 @@ The parent page (`field-map.page.scss`) controls the available vertical space wi
 
 The map itself stays stateless regarding business data: it just renders what it receives.
 
-## Why this implementation is interview-friendly
+## Design decisions
 
 - Clear separation of concerns (state vs map vs page UI).
 - Angular lifecycle hooks used correctly for third-party imperative library.

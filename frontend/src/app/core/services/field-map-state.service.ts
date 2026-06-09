@@ -19,7 +19,7 @@ import { FieldsApiService } from './fields-api.service';
  * Lightweight RxJS-based state layer — no Redux overhead for this demo scope.
  *
  * Architecture decision: BehaviorSubjects for filter state + combineLatest pipeline
- * keeps the data flow declarative and easy to explain in interviews.
+ * keeps the data flow declarative and predictable.
  */
 @Injectable({ providedIn: 'root' })
 export class FieldMapStateService {
